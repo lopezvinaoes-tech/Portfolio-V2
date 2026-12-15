@@ -93,6 +93,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <ul>
 <li><strong><a href="https://aquaterra-beta.vercel.app" style="color:#f5f5f7">Aquaterra</a></strong> — Real-estate website to invest in Paraguay from Spain: projects, comparator, AI chat and a leads dashboard (JavaScript, Supabase, Vercel).</li>
 <li><strong><a href="https://finanzas-personales-eight-lac.vercel.app" style="color:#f5f5f7">Mis Cuentas</a></strong> — Personal finance app with a public demo: imports bank statements, sorts spending and plans monthly savings (React, TypeScript, Supabase).</li>
+<li><strong><a href="https://lopezvinaoes-tech.github.io/cleanlist/" style="color:#f5f5f7">CleanList</a></strong> — Removes from a list (Excel, CSV, TXT or Word) the rows that appear in an error report, with exact and typo-tolerant matching. Runs 100% in the browser; English, Spanish and German (JavaScript).</li>
 </ul>
 <h2>Experience &amp; education</h2>
 <ul>
@@ -559,12 +560,13 @@ class Component extends DCLogic {
   cardEls = [];
   rows = null;
   c = null; cT = null; live = false; step = 200; cMin = 0; cMax = 0; sAbout = 4.02;
-  // First cards are real projects (texts in I18N.pj); the rest stay as "Soon" placeholders
+  // One card per real project (texts in I18N.pj)
   PROJ = [
     { id: 'aq', name: 'Aquaterra', href: 'https://aquaterra-beta.vercel.app', img: 'assets/projects/aq.webp?v=4', stack: 'JavaScript · Supabase · Vercel' },
-    { id: 'fin', name: 'Mis Cuentas', href: 'https://finanzas-personales-eight-lac.vercel.app', img: 'assets/projects/fin.webp?v=5', stack: 'React · TypeScript · Supabase' }
+    { id: 'fin', name: 'Mis Cuentas', href: 'https://finanzas-personales-eight-lac.vercel.app', img: 'assets/projects/fin.webp?v=5', stack: 'React · TypeScript · Supabase' },
+    { id: 'cl', name: 'CleanList', href: 'https://lopezvinaoes-tech.github.io/cleanlist/', img: 'assets/projects/cl.webp?v=1', stack: 'JavaScript · ExcelJS · JSZip' }
   ];
-  projects = Array.from({ length: 6 }, (_, i) => ({ i, n: String(i + 1).padStart(2, '0'), ref: el => { this.cardEls[i] = el; } }));
+  projects = Array.from({ length: this.PROJ.length }, (_, i) => ({ i, n: String(i + 1).padStart(2, '0'), ref: el => { this.cardEls[i] = el; } }));
   // A click right after dragging the carousel must not open the link
   cardClick = e => { if (this.moved) e.preventDefault(); };
   r(k) { return this._r[k] || (this._r[k] = el => { this.el[k] = el; }); }
@@ -588,7 +590,8 @@ class Component extends DCLogic {
       comingA: 'Recent', comingB: 'work.', project: 'Project', soon: 'Soon',
       pj: {
         aq: { tag: 'Live', desc: 'Real-estate site to invest in Paraguay from Spain, with AI chat and a leads panel.' },
-        fin: { tag: 'Demo', desc: 'Finance app that imports bank statements and plans your savings. Try the demo.' }
+        fin: { tag: 'Demo', desc: 'Finance app that imports bank statements and plans your savings. Try the demo.' },
+        cl: { tag: 'Live', desc: 'Removes from a list the rows found in an error report. Excel, CSV and Word. EN/ES/DE.' }
       },
       openProject: 'Open',
       prevProject: 'Previous project', nextProject: 'Next project',
@@ -638,7 +641,8 @@ class Component extends DCLogic {
       comingA: 'Trabajo', comingB: 'reciente.', project: 'Proyecto', soon: 'Pronto',
       pj: {
         aq: { tag: 'En vivo', desc: 'Web para invertir en Paraguay desde España, con chat IA y panel de leads.' },
-        fin: { tag: 'Demo', desc: 'App que importa extractos del banco y planifica el ahorro. Prueba la demo.' }
+        fin: { tag: 'Demo', desc: 'App que importa extractos del banco y planifica el ahorro. Prueba la demo.' },
+        cl: { tag: 'En vivo', desc: 'Quita de una lista las filas que aparecen en un informe de errores. Excel, CSV y Word.' }
       },
       openProject: 'Abrir',
       prevProject: 'Proyecto anterior', nextProject: 'Proyecto siguiente',
@@ -1051,7 +1055,7 @@ class Component extends DCLogic {
     const n = this.projects.length;
     const ch = narrow ? clamp(sh * 0.3, 190, 250) : clamp(R1 * 0.52, 240, 380), cw = Math.round(ch * 0.6), gap = narrow ? 10 : 14, step = cw + gap;
     const Rc = R * 0.9;
-    const half = narrow ? 1 : Math.max(0, Math.floor((Rc * 0.78 + 1) / step));
+    const half = narrow ? (n > 3 ? 1 : 0) : Math.max(0, Math.floor((Rc * 0.78 + 1) / step));
     const fs = half * step + step * 0.15, fe = (half + 1) * step - step * 0.1;
     let cMin = half, cMax = n - 1 - half; if (cMax < cMin) cMin = cMax = (n - 1) / 2;
     this.cMin = cMin; this.cMax = cMax; this.step = step;
