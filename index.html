@@ -94,7 +94,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <h2>Projects</h2>
 <ul>
 <li><strong><a href="https://lopezvinaoes-tech.github.io/cleanlist/" style="color:#f5f5f7">CleanList</a></strong> — Web tool that removes rows from a list based on an error report. Works with Excel, CSV and Word. English, Spanish and German.</li>
-<li><strong><a href="https://finanzas-personales-eight-lac.vercel.app" style="color:#f5f5f7">Mis Cuentas</a></strong> — Personal finance web app. Demo login included.</li>
+<li><strong><a href="https://finanzas-personales-eight-lac.vercel.app/?demo=1" style="color:#f5f5f7">Mis Cuentas</a></strong> — Personal finance web app. Demo login included.</li>
 <li><strong><a href="https://aquaterra-beta.vercel.app" style="color:#f5f5f7">Aquaterra</a></strong> — Landing page for Aquaterra, a fictional real-estate investment brand in Paraguay. Project model built during my internship: animated scroll, property showcase and contact form.</li>
 </ul>
 <h2>Experience &amp; education</h2>
@@ -369,6 +369,8 @@ a{color:#f5f5f7;text-decoration:none}a:hover{color:#fff}
   <!-- Bio, then experience & education. Rows reveal and light up as they scroll past -->
   <div ref="{{ rTlFade }}" style="position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(to bottom, #000 0px, rgba(0,0,0,0) 150px, rgba(0,0,0,0) calc(100% - 120px), #000 100%)"></div>
   <section ref="{{ rTl }}" id="about" data-screen-label="About" aria-labelledby="about-title" style="position:absolute;left:0;right:0;top:0;z-index:3;visibility:hidden;transform:translateY(100vh);display:flex;flex-direction:column;gap:clamp(72px,13vh,150px);padding:0 clamp(20px,4vw,56px);box-sizing:border-box">
+    <!-- Roots: drawn by buildRoots() from the positions of the skill rows; they grow with the scroll in update() -->
+    <svg ref="{{ rRoots }}" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none"></svg>
     <!-- Intro: who am I? -->
     <!-- Heading: how I got here -->
     <!-- Timeline item 1: 2021 — 2022 -->
@@ -468,53 +470,55 @@ a{color:#f5f5f7;text-decoration:none}a:hover{color:#fff}
         <span data-tl-dot style="position:absolute;left:50%;top:10px;width:11px;height:11px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s"></span>
       </div>
     </div>
-    <!-- Skills: heading + one row per group (same grid, dots and reveal as the timeline) -->
+    <!-- Roots: the line splits into roots; each one ends in a group of skills (the foundations under the timeline) -->
     <div data-tl-row id="skills" style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:end">
       <div data-tl-side="left" style="grid-column:1;grid-row:1;justify-self:end;text-align:right;display:flex;flex-direction:column;align-items:flex-end;max-width:440px">
         <h2 id="skills-title" style="margin:0;font-size:clamp(40px,4.6vw,68px);line-height:0.95;font-weight:600;letter-spacing:-0.05em">{{ t.skillsA }} <span style="color:#86868b">{{ t.skillsB }}</span></h2>
       </div>
       <div data-tl-side="right" style="grid-column:3;grid-row:1;justify-self:start;max-width:360px">
-        <span style="font-size:15px;font-weight:500;letter-spacing:-0.02em;color:#86868b">{{ t.skillsLabel }}</span>
+        <span style="font-size:15px;font-weight:500;letter-spacing:-0.02em;color:#86868b;text-wrap:pretty">{{ t.skillsLabel }}</span>
       </div>
     </div>
-    <div data-tl-row style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:start">
+    <div data-tl-row data-root style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:start">
       <div data-tl-side="left" style="grid-column:1;grid-row:1;justify-self:end;text-align:right;display:flex;flex-direction:column;gap:14px;align-items:flex-end;max-width:440px">
         <h3 style="margin:0;font-size:clamp(26px,2.4vw,34px);line-height:1.05;font-weight:600;letter-spacing:-0.04em">{{ t.skills.0.title }}</h3>
         <div data-chips style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><sc-for list="{{ t.skills.0.items }}" as="x" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);font-size:14px;font-weight:500;letter-spacing:-0.015em;color:#d2d2d7;white-space:nowrap">{{ x }}</span></sc-for></div>
       </div>
       <div data-tl-node style="grid-column:2;grid-row:1;position:relative;height:20px">
-        <span data-tl-tick style="position:absolute;top:10px;right:50%;width:44px;height:1px;background:rgba(255,255,255,0.18);transition:background .4s"></span>
-        <span data-tl-dot style="position:absolute;left:50%;top:10px;width:11px;height:11px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s"></span>
+        <span data-tl-dot style="position:absolute;top:10px;width:11px;height:11px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s;left:4px"></span>
       </div>
     </div>
-    <div data-tl-row style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:start">
+    <div data-tl-row data-root style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:start">
       <div data-tl-side="right" style="grid-column:3;grid-row:1;justify-self:start;text-align:left;display:flex;flex-direction:column;gap:14px;align-items:flex-start;max-width:440px">
         <h3 style="margin:0;font-size:clamp(26px,2.4vw,34px);line-height:1.05;font-weight:600;letter-spacing:-0.04em">{{ t.skills.1.title }}</h3>
         <div data-chips style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start"><sc-for list="{{ t.skills.1.items }}" as="x" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);font-size:14px;font-weight:500;letter-spacing:-0.015em;color:#d2d2d7;white-space:nowrap">{{ x }}</span></sc-for></div>
       </div>
       <div data-tl-node style="grid-column:2;grid-row:1;position:relative;height:20px">
-        <span data-tl-tick style="position:absolute;top:10px;left:50%;width:44px;height:1px;background:rgba(255,255,255,0.18);transition:background .4s"></span>
-        <span data-tl-dot style="position:absolute;left:50%;top:10px;width:11px;height:11px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s"></span>
+        <span data-tl-dot style="position:absolute;top:10px;width:11px;height:11px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s;left:calc(100% - 4px)"></span>
       </div>
     </div>
-    <div data-tl-row style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:start">
+    <div data-tl-row data-root style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:start">
       <div data-tl-side="left" style="grid-column:1;grid-row:1;justify-self:end;text-align:right;display:flex;flex-direction:column;gap:14px;align-items:flex-end;max-width:440px">
         <h3 style="margin:0;font-size:clamp(26px,2.4vw,34px);line-height:1.05;font-weight:600;letter-spacing:-0.04em">{{ t.skills.2.title }}</h3>
         <div data-chips style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><sc-for list="{{ t.skills.2.items }}" as="x" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);font-size:14px;font-weight:500;letter-spacing:-0.015em;color:#d2d2d7;white-space:nowrap">{{ x }}</span></sc-for></div>
       </div>
       <div data-tl-node style="grid-column:2;grid-row:1;position:relative;height:20px">
-        <span data-tl-tick style="position:absolute;top:10px;right:50%;width:44px;height:1px;background:rgba(255,255,255,0.18);transition:background .4s"></span>
-        <span data-tl-dot style="position:absolute;left:50%;top:10px;width:11px;height:11px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s"></span>
+        <span data-tl-dot style="position:absolute;top:10px;width:11px;height:11px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s;left:4px"></span>
       </div>
     </div>
-    <div data-tl-row style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:start">
+    <div data-tl-row data-root style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:start">
       <div data-tl-side="right" style="grid-column:3;grid-row:1;justify-self:start;text-align:left;display:flex;flex-direction:column;gap:14px;align-items:flex-start;max-width:440px">
         <h3 style="margin:0;font-size:clamp(26px,2.4vw,34px);line-height:1.05;font-weight:600;letter-spacing:-0.04em">{{ t.skills.3.title }}</h3>
         <div data-chips style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start"><sc-for list="{{ t.skills.3.items }}" as="x" hint-placeholder-count="5"><span style="display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);font-size:14px;font-weight:500;letter-spacing:-0.015em;color:#d2d2d7;white-space:nowrap">{{ x }}</span></sc-for></div>
       </div>
       <div data-tl-node style="grid-column:2;grid-row:1;position:relative;height:20px">
-        <span data-tl-tick style="position:absolute;top:10px;left:50%;width:44px;height:1px;background:rgba(255,255,255,0.18);transition:background .4s"></span>
-        <span data-tl-dot style="position:absolute;left:50%;top:10px;width:11px;height:11px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s"></span>
+        <span data-tl-dot style="position:absolute;top:10px;width:11px;height:11px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s;left:calc(100% - 4px)"></span>
+      </div>
+    </div>
+    <!-- End of the roots: they keep growing down, towards the dreams -->
+    <div data-tl-row data-root-end style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:start;padding-bottom:clamp(120px,22vh,240px)">
+      <div data-tl-side="right" style="grid-column:3;grid-row:1;justify-self:start;max-width:360px">
+        <p style="margin:0;font-size:18px;line-height:1.45;letter-spacing:-0.02em;color:#a1a1a6;text-wrap:pretty">{{ t.rootsEnd }}</p>
       </div>
     </div>
   </section>
@@ -624,7 +628,7 @@ class Component extends DCLogic {
   // One card per real project (texts in I18N.pj)
   PROJ = [
     { id: 'cl', name: 'CleanList', href: 'https://lopezvinaoes-tech.github.io/cleanlist/', img: 'assets/projects/cl.webp?v=1', stack: 'JavaScript · ExcelJS · JSZip' },
-    { id: 'fin', name: 'Mis Cuentas', href: 'https://finanzas-personales-eight-lac.vercel.app', img: 'assets/projects/fin.webp?v=5', stack: 'React · TypeScript · Supabase' },
+    { id: 'fin', name: 'Mis Cuentas', href: 'https://finanzas-personales-eight-lac.vercel.app/?demo=1', img: 'assets/projects/fin.webp?v=5', stack: 'React · TypeScript · Supabase' },
     { id: 'aq', name: 'Aquaterra', href: 'https://aquaterra-beta.vercel.app', img: 'assets/projects/aq.webp?v=4', stack: 'JavaScript · Supabase · Vercel' }
   ];
   projects = Array.from({ length: this.PROJ.length }, (_, i) => ({ i, n: String(i + 1).padStart(2, '0'), ref: el => { this.cardEls[i] = el; } }));
@@ -671,7 +675,8 @@ class Component extends DCLogic {
         { title: 'Front Office Agent', desc: 'Check-in and check-out, reservations, billing and payments for international guests in Opera Cloud (PMS). Automated the daily next-day summary report (PMS to Excel), saving 1–1.5 hours of manual work per day.' },
         { title: 'Coding Student', desc: 'Studying Multiplatform & Web App Development (DAM/DAW) — and looking for my next challenge.' }
       ],
-      skillsA: 'Skills', skillsB: 'I bring.', skillsLabel: 'Front office · IT support & QA · Tools · Languages',
+      skillsA: 'My', skillsB: 'roots.', skillsLabel: 'The foundations of what I know. They hold everything above — and they keep growing.',
+      rootsEnd: 'Still growing — until they reach our dreams.',
       skills: [
         { title: 'Front office', items: ['Opera Cloud (PMS)', 'Reservations', 'Check-in / check-out', 'Billing', 'Payments', 'Cash handling', 'Guest service'] },
         { title: 'IT support & QA', items: ['Technical support', 'Help desk support', 'Troubleshooting', 'Manual testing', 'Quality assurance'] },
@@ -732,7 +737,8 @@ class Component extends DCLogic {
         { title: 'Front Office Agent', desc: 'Check-in y check-out, reservas, facturación y pagos para huéspedes internacionales en Opera Cloud (PMS). Automaticé el informe diario de resumen del día siguiente (del PMS a Excel), ahorrando entre 1 y 1,5 horas de trabajo manual al día.' },
         { title: 'Estudiante de DAM/DAW', desc: 'Estudio Desarrollo de Aplicaciones Multiplataforma y Web (DAM/DAW) y busco mi próximo reto.' }
       ],
-      skillsA: 'Lo que', skillsB: 'aporto.', skillsLabel: 'Front office · Soporte IT y QA · Herramientas · Idiomas',
+      skillsA: 'Mis', skillsB: 'raíces.', skillsLabel: 'Las bases de lo que sé. Sostienen todo lo de arriba, y siguen creciendo.',
+      rootsEnd: 'Siguen creciendo hasta alcanzar nuestros sueños.',
       skills: [
         { title: 'Front office', items: ['Opera Cloud (PMS)', 'Reservas', 'Check-in / check-out', 'Facturación', 'Pagos', 'Caja', 'Atención al huésped'] },
         { title: 'Soporte IT y QA', items: ['Soporte técnico', 'Soporte help desk', 'Resolución de incidencias', 'Testing manual', 'Control de calidad (QA)'] },
@@ -970,11 +976,13 @@ class Component extends DCLogic {
     const vw = st.clientWidth, sh = st.clientHeight;
     if (this.rows) for (const r of this.rows) r.y = r.row.offsetTop + 10;
     this.m = { vw, sh, narrow, top: wrap.getBoundingClientRect().top + window.scrollY, tb: E.title ? E.title.offsetTop + E.title.offsetHeight : 0, wrapH: wrap.offsetHeight };
+    this.buildRoots(narrow);
     return this.m;
   }
   applyLayout(narrow) {
     for (const r of this.rows) {
-      r.row.style.gridTemplateColumns = narrow ? '48px minmax(0,1fr)' : 'minmax(0,1fr) 120px minmax(0,1fr)';
+      const isRoot = r.row.hasAttribute('data-root');
+      r.row.style.gridTemplateColumns = narrow ? (isRoot ? '64px minmax(0,1fr)' : '48px minmax(0,1fr)') : (isRoot ? 'minmax(0,1fr) 340px minmax(0,1fr)' : 'minmax(0,1fr) 120px minmax(0,1fr)');
       r.row.style.rowGap = narrow ? '16px' : '0px';
       r.sides.forEach((el, j) => {
         const left = el.dataset.tlSide === 'left';
@@ -986,6 +994,8 @@ class Component extends DCLogic {
         el.querySelectorAll('[data-chips]').forEach(c => { c.style.justifyContent = narrow || !left ? 'flex-start' : 'flex-end'; });
       });
       if (r.node) r.node.style.gridColumn = narrow ? '1' : '2';
+      // Root dots sit at the tip of the root: towards the text side (always the right on phones)
+      if (isRoot && r.dot) r.dot.style.left = narrow || r.sides[0].dataset.tlSide !== 'left' ? 'calc(100% - 4px)' : '4px';
       if (r.tick) {
         const toLeft = !narrow && r.sides[0] && r.sides[0].dataset.tlSide === 'left';
         r.tick.style.left = toLeft ? 'auto' : '50%';
@@ -993,6 +1003,56 @@ class Component extends DCLogic {
         r.tick.style.width = narrow ? '14px' : '44px';
       }
     }
+  }
+
+  // ════ ROOTS ════════════════════════════════════════════════════════════════
+  // Below the timeline the line splits into roots: one per group of skills, plus thin rootlets
+  // and a fan of tips that keep growing down towards the "dreams" screen.
+  // Paths are built from the layout (once per resize); update() only moves their stroke-dashoffset.
+  buildRoots(narrow) {
+    const svg = this.el.roots, tl = this.el.tl; if (!svg || !tl || !this.rows) return;
+    const rows = this.rows.filter(r => r.row.hasAttribute('data-root'));
+    const end = this.rows.find(r => r.row.hasAttribute('data-root-end'));
+    if (!rows.length) return;
+    const pos = el => { let x = 0, y = 0; for (let n = el; n && n !== tl; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y }; };
+    const nodes = rows.map(r => { const p = pos(r.node); return { r, x0: p.x + r.node.offsetWidth / 2, dot: pos(r.dot) }; });
+    // Trunk x = centre of the timeline column (same as the line drawn by the halo)
+    const tx = narrow ? pos(this.rows[0].row).x + 24 : nodes[0].x0;
+    const f = v => v.toFixed(1);
+    const paths = [];
+    const add = (d, w, o, y0, y1, glow) => paths.push({ d, w, o, y0, y1, glow });
+    nodes.forEach((n, i) => {
+      const ex = n.dot.x + 7.5, ey = n.dot.y + 7.5, dir = Math.sign(ex - tx) || 1, w = Math.abs(ex - tx);
+      const h = narrow ? 110 : 230, sy = ey - h;
+      // Main root: leaves the trunk going down, then sweeps out to the dot
+      const d = 'M' + f(tx) + ' ' + f(sy) + ' C' + f(tx) + ' ' + f(sy + h * 0.55) + ' ' + f(ex - dir * w * 0.62) + ' ' + f(ey) + ' ' + f(ex) + ' ' + f(ey);
+      add(d, 1.6, 0.95, sy, ey, true);
+      // Rootlets: thinner, branching off the main root and reaching further down
+      const mx = tx + dir * w * 0.42, my = sy + h * 0.78;
+      add('M' + f(mx) + ' ' + f(my) + ' C' + f(mx + dir * w * 0.12) + ' ' + f(my + 40) + ' ' + f(mx + dir * w * 0.05) + ' ' + f(my + 95) + ' ' + f(mx + dir * w * 0.22) + ' ' + f(my + (narrow ? 120 : 170)), 1, 0.45, my, my + 170);
+      add('M' + f(ex - dir * w * 0.2) + ' ' + f(ey) + ' C' + f(ex - dir * w * 0.26) + ' ' + f(ey + 30) + ' ' + f(ex - dir * w * 0.4) + ' ' + f(ey + 55) + ' ' + f(ex - dir * w * 0.46) + ' ' + f(ey + (narrow ? 70 : 120)), 1, 0.35, ey, ey + 120);
+    });
+    // Tips: the trunk fans out and keeps growing down, past the last line of text
+    if (end) {
+      const y0 = pos(end.row).y - (narrow ? 40 : 80), len = end.row.offsetHeight + (narrow ? 60 : 120);
+      const spread = narrow ? [-8, 10, 26, 44] : [-150, -70, -18, 30, 90, 170];
+      spread.forEach((dx, k) => {
+        const y1 = y0 + len * (0.75 + 0.25 * ((k * 37) % 5) / 4);
+        add('M' + f(tx) + ' ' + f(y0) + ' C' + f(tx) + ' ' + f(y0 + len * 0.3) + ' ' + f(tx + dx * 0.9) + ' ' + f(y0 + len * 0.45) + ' ' + f(tx + dx) + ' ' + f(y1), dx === -18 || dx === 10 ? 1.4 : 1, dx === -18 || dx === 10 ? 0.8 : 0.4, y0, y1);
+      });
+    }
+    // Two strokes per main root (soft glow + thin core) instead of a CSS filter: cheaper to repaint every frame
+    const key = paths.map(p => p.d).join('|');
+    if (key === this.rootsKey) return;
+    this.rootsKey = key;
+    svg.innerHTML = paths.map(p =>
+      (p.glow ? '<path pathLength="1" d="' + p.d + '" fill="none" stroke-width="7" stroke-linecap="round" style="stroke:oklch(var(--acc));opacity:' + (p.o * 0.16) + ';stroke-dasharray:1;stroke-dashoffset:1"/>' : '') +
+      '<path pathLength="1" d="' + p.d + '" fill="none" stroke-width="' + p.w + '" stroke-linecap="round" style="stroke:oklch(var(--acc-hi));opacity:' + p.o + ';stroke-dasharray:1;stroke-dashoffset:1"/>'
+    ).join('');
+    this.rootPaths = [];
+    const els = svg.querySelectorAll('path');
+    let k = 0;
+    for (const p of paths) { if (p.glow) this.rootPaths.push({ el: els[k++], y0: p.y0, y1: p.y1 }); this.rootPaths.push({ el: els[k++], y0: p.y0, y1: p.y1 }); }
   }
   // Halo moves with transform; it only re-rasters its glow when size drifts >10%, then settles exact once scrolling stops
   placeHalo(cx, cy, hw, hh) {
@@ -1199,6 +1259,11 @@ class Component extends DCLogic {
     ss(tl, 'transformOrigin', lineX + 'px 0px');
     ss(tl, 'transform', 'translateY(' + ty.toFixed(2) + 'px) scale(' + TS + ')');
     ss(tl, 'visibility', s < sT - 0.02 ? 'hidden' : 'visible');
+    if (this.rootPaths) for (const rp of this.rootPaths) {
+      const a = ty + rp.y0 * TS, len = Math.max(1, (rp.y1 - rp.y0) * TS);
+      const g = clamp((sh * 0.74 - a) / (len + sh * 0.12));
+      ss(rp.el, 'strokeDashoffset', (1 - g * g * (3 - 2 * g)).toFixed(4));
+    }
     if (E.tlFade) E.tlFade.style.opacity = clamp((s - sT) / 0.3) * (1 - clamp((s - this.sO) / 0.4)) * hideTl;
     const tone = this.props.haloTone ?? 'Verde';
     const tl_tone = this.tone(), tl_accent = tl_tone.key === 'red' ? 'red' : 'green';
@@ -1423,7 +1488,7 @@ class Component extends DCLogic {
       rWrap: r('wrap'), rStage: r('stage'), rAmb: r('amb'), rHalo: r('halo'), rPerson: r('person'),
       rLeft: r('left'), rRight: r('right'), rNarrow: r('narrow'), rToggle: r('toggle'), rCta: r('cta'),
       rTitle: r('title'), rLayer: r('layer'), rCtrl: r('ctrl'), rThumb: r('thumb'), rPrev: r('prev'), rNext: r('next'),
-      rTl: r('tl'), rTlFade: r('tlFade'), rCaptcha: r('captcha'), rHeader: r('header'), rHeadBg: r('headBg'), rWhite: r('white'), rOutro: r('outro'),
+      rTl: r('tl'), rRoots: r('roots'), rTlFade: r('tlFade'), rCaptcha: r('captcha'), rHeader: r('header'), rHeadBg: r('headBg'), rWhite: r('white'), rOutro: r('outro'),
       ...this.formVals(),
       onDown: this.onDown, onWheel: this.onWheel, goProjects: this.goProjects, goAbout: this.goAbout, goHire: this.goHire,
       prev: () => this.go(-1), next: () => this.go(1),

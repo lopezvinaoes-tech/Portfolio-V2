@@ -39,7 +39,7 @@ ES_NOSCRIPT = """<noscript>
 <h2>Proyectos</h2>
 <ul>
 <li><strong><a href="https://lopezvinaoes-tech.github.io/cleanlist/" style="color:#f5f5f7">CleanList</a></strong> — Herramienta web que elimina filas de una lista a partir de un reporte de errores. Funciona con Excel, CSV y Word. En inglés, español y alemán.</li>
-<li><strong><a href="https://finanzas-personales-eight-lac.vercel.app" style="color:#f5f5f7">Mis Cuentas</a></strong> — App web de finanzas personales. Incluye acceso de demostración.</li>
+<li><strong><a href="https://finanzas-personales-eight-lac.vercel.app/?demo=1" style="color:#f5f5f7">Mis Cuentas</a></strong> — App web de finanzas personales. Incluye acceso de demostración.</li>
 <li><strong><a href="https://aquaterra-beta.vercel.app" style="color:#f5f5f7">Aquaterra</a></strong> — Landing page para Aquaterra, marca ficticia de inversión inmobiliaria de Paraguay. Modelo de proyecto realizado durante mis prácticas: scroll animado, presentación de propiedades y formulario de contacto.</li>
 </ul>
 <h2>Experiencia y formación</h2>
