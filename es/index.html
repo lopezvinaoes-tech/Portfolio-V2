@@ -1045,8 +1045,8 @@ class Component extends DCLogic {
   }
 
   // ════ ROOTS (computers) ═══════════════════════════════════════════════════
-  // Under the Skills title the beam splits left and right into a horizontal line, and a root hangs
-  // from it down to each group of skills. A soft black band hides the beam below the split.
+  // Under the Skills title the beam also bends left and right into a horizontal line, and a root hangs
+  // from it down to each group of skills; the beam itself keeps going down to the next section.
   // Paths are built from the layout (once per resize); update() only moves their stroke-dashoffset.
   buildRoots(narrow) {
     const svg = this.el.roots, tl = this.el.tl; if (!svg || !tl) return;
@@ -1080,29 +1080,29 @@ class Component extends DCLogic {
       // Tip that keeps growing below the skills
       add('M' + f(g.x) + ' ' + f(g.bottom + 22) + ' C' + f(g.x + s * 10) + ' ' + f(g.bottom + 60) + ' ' + f(g.x - s * 12) + ' ' + f(g.bottom + 100) + ' ' + f(g.x + s * 4) + ' ' + f(g.bottom + 150), 1, 0.35, g.bottom, g.bottom + 150);
     });
-    const key = paths.map(p => p.d).join('|') + '|' + f(tx);
+    // Same light as the beam: the halo tone's core colour plus layered glow strokes (like the beam's box-shadows)
+    const { core, g: gl, key: toneKey } = this.tone(), boost = Math.max(1, this.haloFactor());
+    const G = al => gl(Math.min(1, +(al * boost).toFixed(3)));
+    const key = paths.map(p => p.d).join('|') + '|' + f(tx) + '|' + toneKey + '|' + boost;
     if (key === this.rootsKey) return;
     this.rootsKey = key;
-    const coverTop = jy + 4, coverH = Math.max(...groups.map(g => g.bottom)) + 400 - coverTop;
-    svg.innerHTML =
-      '<defs><linearGradient id="rootCover" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".32" stop-color="#000"/><stop offset=".68" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>' +
-      '<linearGradient id="rootCoverV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.06" stop-color="#fff"/></linearGradient>' +
-      '<mask id="rootCoverM"><rect x="' + f(tx - 140) + '" y="' + f(coverTop) + '" width="280" height="' + f(coverH) + '" fill="url(#rootCoverV)"/></mask></defs>' +
-      '<rect data-cover x="' + f(tx - 140) + '" y="' + f(coverTop) + '" width="280" height="' + f(coverH) + '" fill="url(#rootCover)" mask="url(#rootCoverM)" style="opacity:0"/>' +
-      paths.map(p =>
-        (p.glow ? '<path pathLength="1" d="' + p.d + '" fill="none" stroke-width="7" stroke-linecap="round" style="stroke:oklch(var(--acc));opacity:' + (p.o * 0.18) + ';stroke-dasharray:1;stroke-dashoffset:1"/>' : '') +
-        '<path pathLength="1" d="' + p.d + '" fill="none" stroke-width="' + p.w + '" stroke-linecap="round" style="stroke:oklch(var(--acc-hi));opacity:' + p.o + ';stroke-dasharray:1;stroke-dashoffset:1"/>'
-      ).join('') +
-      xs.map(x => '<circle data-knot cx="' + f(x) + '" cy="' + f(jy) + '" r="3.5" style="fill:oklch(var(--acc-hi));opacity:0"/>').join('');
-    this.rootCover = svg.querySelector('[data-cover]');
+    this.rootTone = toneKey + '|' + boost;
+    const layer = (p, w, color, op) => '<path pathLength="1" d="' + p.d + '" fill="none" stroke-width="' + w + '" stroke-linecap="round" style="stroke:' + color + ';opacity:' + op + ';stroke-dasharray:1;stroke-dashoffset:1"/>';
+    const strokes = [];
+    svg.innerHTML = paths.map(p => {
+      const main = p.glow, k = p.o;
+      const ls = main
+        ? [[44, G(0.07), k], [18, G(0.22), k], [7, G(0.55), k], [2.4, core, k]]
+        : [[8, G(0.18), k], [1.2, core, k]];
+      return ls.map(([w, c, o]) => { strokes.push(p); return layer(p, w, c, o); }).join('');
+    }).join('') +
+      xs.map(x => '<circle data-knot cx="' + f(x) + '" cy="' + f(jy) + '" r="3.5" style="fill:' + core + ';opacity:0"/>').join('');
     this.rootKnots = [...svg.querySelectorAll('[data-knot]')];
     this.rootJy = jy;
-    this.rootPaths = [];
     const els = svg.querySelectorAll('path');
-    let k = 0;
-    for (const p of paths) { if (p.glow) this.rootPaths.push({ el: els[k++], y0: p.y0, y1: p.y1 }); this.rootPaths.push({ el: els[k++], y0: p.y0, y1: p.y1 }); }
-    // Each group lights up when its root has reached it (path index: 2 branches × 2 strokes, then 5 strokes per group: root glow, root, 2 rootlets, tip)
-    this.rootGroups = groups.map((g, i) => ({ ...g, root: this.rootPaths[4 + i * 5 + 1] }));
+    this.rootPaths = strokes.map((p, i) => ({ el: els[i], y0: p.y0, y1: p.y1, d: p.d }));
+    // Each group lights up when its main root has reached it
+    this.rootGroups = groups.map((g, i) => ({ ...g, root: this.rootPaths.find(rp => rp.d === paths[2 + i * 4].d) }));
   }
 
   // Halo moves with transform; it only re-rasters its glow when size drifts >10%, then settles exact once scrolling stops
@@ -1310,11 +1310,11 @@ class Component extends DCLogic {
     ss(tl, 'transformOrigin', lineX + 'px 0px');
     ss(tl, 'transform', 'translateY(' + ty.toFixed(2) + 'px) scale(' + TS + ')');
     ss(tl, 'visibility', s < sT - 0.02 ? 'hidden' : 'visible');
+    if (this.rootPaths && this.rootTone !== this.tone().key + '|' + Math.max(1, this.haloFactor())) { this.rootsKey = ''; this.buildRoots(narrow); }
     if (this.rootPaths) {
       const grow = (y0, y1) => { const a = ty + y0 * TS, g = clamp((sh * 0.74 - a) / (Math.max(1, (y1 - y0) * TS) + sh * 0.12)); return g * g * (3 - 2 * g); };
       for (const rp of this.rootPaths) { rp.g = grow(rp.y0, rp.y1); ss(rp.el, 'strokeDashoffset', (1 - rp.g).toFixed(4)); }
       const split = grow(this.rootJy - 90, this.rootJy);
-      ss(this.rootCover, 'opacity', split.toFixed(3));
       for (const kn of this.rootKnots) ss(kn, 'opacity', split > 0.9 ? '1' : '0');
       const G = this.HALO_TONES[this.tone().key === 'red' ? 'red' : 'green'].g;
       for (const g of this.rootGroups) {
