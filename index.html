@@ -1054,8 +1054,9 @@ class Component extends DCLogic {
     const block = this.rows && this.rows.find(r => r.row.hasAttribute('data-roots'));
     if (narrow || !block) { if (this.rootsKey) { svg.innerHTML = ''; this.rootsKey = ''; this.rootPaths = null; this.rootGroups = null; } return; }
     const pos = el => { let x = 0, y = 0; for (let n = el; n && n !== tl; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y }; };
-    const withNode = this.rows.find(r => r.node);
-    const tx = pos(withNode.node).x + withNode.node.offsetWidth / 2;  // trunk = the beam's x
+    // Trunk = exactly the beam's x: the beam sits at the centre of the stage, and the timeline is scaled around
+    // that same point, so in timeline units it is also vw / 2 (measuring a grid column was a few px off)
+    const tx = this.m.vw / 2;
     const jy = pos(block.row).y + 36;                                   // height of the horizontal line
     const groups = [...block.row.querySelectorAll('[data-root-group]')].map(g => {
       const dot = g.querySelector('[data-root-dot]'), p = pos(dot);
@@ -1068,8 +1069,8 @@ class Component extends DCLogic {
     const paths = [];
     const add = (d, w, o, y0, y1, glow) => paths.push({ d, w, o, y0, y1, glow });
     // 1 · The beam bends left and right into the horizontal line
-    add('M' + f(tx) + ' ' + f(jy - 90) + ' C' + f(tx) + ' ' + f(jy - 24) + ' ' + f(tx - 8) + ' ' + f(jy) + ' ' + f(tx - 60) + ' ' + f(jy) + ' L' + f(xL) + ' ' + f(jy), 1.8, 1, jy - 90, jy, true);
-    add('M' + f(tx) + ' ' + f(jy - 90) + ' C' + f(tx) + ' ' + f(jy - 24) + ' ' + f(tx + 8) + ' ' + f(jy) + ' ' + f(tx + 60) + ' ' + f(jy) + ' L' + f(xR) + ' ' + f(jy), 1.8, 1, jy - 90, jy, true);
+    add('M' + f(tx) + ' ' + f(jy - 140) + ' C' + f(tx) + ' ' + f(jy - 40) + ' ' + f(tx - 18) + ' ' + f(jy) + ' ' + f(tx - 110) + ' ' + f(jy) + ' L' + f(xL) + ' ' + f(jy), 1.8, 1, jy - 140, jy, true);
+    add('M' + f(tx) + ' ' + f(jy - 140) + ' C' + f(tx) + ' ' + f(jy - 40) + ' ' + f(tx + 18) + ' ' + f(jy) + ' ' + f(tx + 110) + ' ' + f(jy) + ' L' + f(xR) + ' ' + f(jy), 1.8, 1, jy - 140, jy, true);
     // 2 · A root from the line down to each group (gently curved, alternating), with thin rootlets
     groups.forEach((g, i) => {
       const s = i % 2 ? -1 : 1, h = g.y - 9 - jy, r0 = jy + 40;
@@ -1088,15 +1089,25 @@ class Component extends DCLogic {
     if (key === this.rootsKey) return;
     this.rootsKey = key;
     this.rootTone = toneKey + '|' + boost;
-    const layer = (p, w, color, op) => '<path pathLength="1" d="' + p.d + '" fill="none" stroke-width="' + w + '" stroke-linecap="round" style="stroke:' + color + ';opacity:' + op + ';stroke-dasharray:1;stroke-dashoffset:1"/>';
+    const layer = (p, w, color, op) => '<path pathLength="1" d="' + p.d + '" fill="none" stroke-width="' + w + '" stroke-linecap="' + (p.glow && paths.indexOf(p) < 2 ? 'butt' : 'round') + '" style="stroke:' + color + ';opacity:' + op + ';stroke-dasharray:1;stroke-dashoffset:1"/>';
     const strokes = [];
-    svg.innerHTML = paths.map(p => {
+    const draw = p => {
       const main = p.glow, k = p.o;
+      // Same weight as the beam at this point: thin white-hot core, soft glow
       const ls = main
-        ? [[44, G(0.07), k], [18, G(0.22), k], [7, G(0.55), k], [2.4, core, k]]
-        : [[8, G(0.18), k], [1.2, core, k]];
+        ? [[40, G(0.025), k], [24, G(0.045), k], [13, G(0.09), k], [6, G(0.22), k], [3, G(0.5), k], [1.6, core, k]]
+        : [[9, G(0.06), k], [4, G(0.16), k], [1.1, core, k]];
       return ls.map(([w, c, o]) => { strokes.push(p); return layer(p, w, c, o); }).join('');
-    }).join('') +
+    };
+    // The two branches fade in along the beam (mask), so they come out of it instead of starting as a separate line
+    const fadeTop = jy - 140, fadeEnd = jy - 30;
+    svg.innerHTML =
+      '<defs><linearGradient id="rootFade" x1="0" x2="0" y1="' + f(fadeTop) + '" y2="' + f(fadeEnd) + '" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>' +
+      '<mask id="rootFadeM" maskUnits="userSpaceOnUse" x="' + f(xL - 100) + '" y="' + f(fadeTop - 60) + '" width="' + f(xR - xL + 200) + '" height="' + f(jy - fadeTop + 160) + '">' +
+      '<rect x="' + f(xL - 100) + '" y="' + f(fadeTop - 60) + '" width="' + f(xR - xL + 200) + '" height="' + f(jy - fadeTop + 160) + '" fill="#fff"/>' +
+      '<rect x="' + f(tx - 80) + '" y="' + f(fadeTop - 60) + '" width="160" height="' + f(fadeEnd - fadeTop + 60) + '" fill="url(#rootFade)"/></mask></defs>' +
+      '<g mask="url(#rootFadeM)">' + paths.slice(0, 2).map(draw).join('') + '</g>' +
+      paths.slice(2).map(draw).join('') +
       xs.map(x => '<circle data-knot cx="' + f(x) + '" cy="' + f(jy) + '" r="3.5" style="fill:' + core + ';opacity:0"/>').join('');
     this.rootKnots = [...svg.querySelectorAll('[data-knot]')];
     this.rootJy = jy;
@@ -1315,7 +1326,7 @@ class Component extends DCLogic {
     if (this.rootPaths) {
       const grow = (y0, y1) => { const a = ty + y0 * TS, g = clamp((sh * 0.74 - a) / (Math.max(1, (y1 - y0) * TS) + sh * 0.12)); return g * g * (3 - 2 * g); };
       for (const rp of this.rootPaths) { rp.g = grow(rp.y0, rp.y1); ss(rp.el, 'strokeDashoffset', (1 - rp.g).toFixed(4)); }
-      const split = grow(this.rootJy - 90, this.rootJy);
+      const split = grow(this.rootJy - 140, this.rootJy);
       for (const kn of this.rootKnots) ss(kn, 'opacity', split > 0.9 ? '1' : '0');
       const G = this.HALO_TONES[this.tone().key === 'red' ? 'red' : 'green'].g;
       for (const g of this.rootGroups) {
