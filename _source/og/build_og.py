@@ -12,8 +12,8 @@ FONTS = ROOT / "_source" / "cv" / "fonts"
 PHOTO = (HERE / "photo.jpg").as_uri()
 
 VARIANTS = {
-    "og.jpg": {"lang": "en", "kicker": "I am", "a": "Front Office", "b": "Agent.", "sub": "DAM/DAW student · IT Support &amp; Manual QA", "loc": "Barcelona, Spain", "hire": "Relocating to Hamburg — March 2027"},
-    "og-es.jpg": {"lang": "es", "kicker": "Soy", "a": "Front Office", "b": "Agent.", "sub": "Estudiante DAM/DAW · Soporte IT y QA manual", "loc": "Barcelona, España", "hire": "Mudanza a Hamburgo — marzo de 2027"},
+    "og.jpg": {"lang": "en", "kicker": "I am", "a": "Front Office", "b": "Agent.", "sub": "DAM/DAW student (2025–2028) · Front Office Agent", "loc": "Barcelona, Spain", "hire": "Relocating to Hamburg — March 2027"},
+    "og-es.jpg": {"lang": "es", "kicker": "Soy", "a": "Front Office", "b": "Agent.", "sub": "Estudiante DAM/DAW (2025–2028) · Front Office Agent", "loc": "Barcelona, España", "hire": "Mudanza a Hamburgo — marzo de 2027"},
 }
 
 FACES = "".join(

@@ -21,17 +21,17 @@ SITE = "https://santiago-lopezv.vercel.app"  # no trailing slash
 ROOT = Path(__file__).resolve().parents[2]
 
 ES_HEAD = {
-    "title": "Santiago Lopez Viñao — Front Office Agent · Soporte IT y QA",
-    "description": "Front Office Agent · Estudiante DAM/DAW · Soporte IT y QA manual. Mudanza a Hamburgo en marzo de 2027 (ciudadano UE, sin permiso de trabajo). Proyectos, experiencia y habilidades.",
-    "og_title": "Santiago Lopez Viñao — Front Office Agent · Soporte IT y QA",
-    "og_description": "Front Office Agent · Estudiante DAM/DAW · Soporte IT y QA manual. Mudanza a Hamburgo — marzo de 2027.",
+    "title": "Santiago Lopez Viñao — Estudiante DAM/DAW · Construyo herramientas web · Busco primer puesto en soporte IT y QA en Hamburgo",
+    "description": "Estudiante DAM/DAW (2025–2028) · Front Office Agent · Mudanza a Hamburgo, marzo de 2027. Busco primer puesto en soporte IT y QA en Hamburgo. Proyectos, experiencia y habilidades.",
+    "og_title": "Santiago Lopez Viñao — Estudiante DAM/DAW · Construyo herramientas web · Busco primer puesto en soporte IT y QA en Hamburgo",
+    "og_description": "Estudiante DAM/DAW (2025–2028) · Front Office Agent · Mudanza a Hamburgo, marzo de 2027.",
     "job_title": "Front Office Agent",
 }
 
 ES_NOSCRIPT = """<noscript>
 <main style="max-width:720px;margin:0 auto;padding:48px 20px;font-family:Inter,system-ui,sans-serif;color:#f5f5f7;line-height:1.5">
 <h1>Santiago Lopez Viñao</h1>
-<p>Front Office Agent · Estudiante DAM/DAW · Soporte IT y QA manual · Barcelona, España · Mudanza a Hamburgo, marzo de 2027</p>
+<p>Estudiante DAM/DAW (2025–2028) · Front Office Agent · Mudanza a Hamburgo, marzo de 2027 · Barcelona, España</p>
 <h2>Sobre mí</h2>
 <p>Soy Front Office Agent en ME Sitges Terramar (Meliá), donde atiendo a huéspedes internacionales en Opera Cloud: check-in y check-out, reservas, facturación, pagos y caja. Automaticé el informe diario de resumen del día siguiente —antes se copiaba a mano del PMS a Excel—, ahorrando al equipo entre 1 y 1,5 horas de trabajo manual al día.</p>
 <p>Estudio la doble titulación DAM/DAW (Desarrollo de Aplicaciones Multiplataforma y Web) en Universae (2025–2028) y construyo herramientas web que resuelven problemas reales, como CleanList y Mis Cuentas. Me mudo a Hamburgo en marzo de 2027 y busco un puesto entry-level en recepción, soporte IT de primer nivel, QA manual o administración de oficina. Soy ciudadano español (UE), por lo que no necesito visado ni permiso de trabajo en Alemania.</p>
@@ -98,10 +98,10 @@ def spanish(html):
     h = sub_once(r'<meta property="og:description" content="[^"]*">',
                  f'<meta property="og:description" content="{attr_escape(ES_HEAD["og_description"])}">', h)
     h = sub_once(r'<meta property="og:image" content="[^"]*">',
-                 f'<meta property="og:image" content="{SITE}/assets/og-es.jpg?v=2">', h)
+                 f'<meta property="og:image" content="{SITE}/assets/og-es.jpg?v=3">', h)
     # JSON-LD
     h = sub_once(r'"jobTitle":"[^"]*"', f'"jobTitle":"{ES_HEAD["job_title"]}"', h)
-    h = sub_once(r'("@type":"Person".*?"description":")[^"]*(")', lambda m: m.group(1) + "Front Office Agent · Estudiante DAM/DAW · Soporte IT y QA manual. Mudanza a Hamburgo en marzo de 2027." + m.group(2), h, flags=re.S)
+    h = sub_once(r'("@type":"Person".*?"description":")[^"]*(")', lambda m: m.group(1) + "Estudiante DAM/DAW (2025–2028) · Front Office Agent · Mudanza a Hamburgo, marzo de 2027." + m.group(2), h, flags=re.S)
     h = sub_once(r'("@type":"Person".*?"url":")[^"]*(")', rf"\g<1>{SITE}/es/\g<2>", h, flags=re.S)
     h = sub_once(r'("@type":"Person".*?"image":")[^"]*(")', rf"\g<1>{SITE}/assets/og-es.jpg\g<2>", h, flags=re.S)
     # No-JavaScript version
