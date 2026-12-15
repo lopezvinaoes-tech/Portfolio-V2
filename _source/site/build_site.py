@@ -35,7 +35,6 @@ ES_NOSCRIPT = """<noscript>
 <h2>Sobre mí</h2>
 <p>Soy Front Office Agent en ME Sitges Terramar (Meliá), donde atiendo a huéspedes internacionales en Opera Cloud: check-in y check-out, reservas, facturación, pagos y caja. Automaticé el informe diario de resumen del día siguiente —antes se copiaba a mano del PMS a Excel—, ahorrando al equipo entre 1 y 1,5 horas de trabajo manual al día.</p>
 <p>Estudio la doble titulación DAM/DAW (Desarrollo de Aplicaciones Multiplataforma y Web) en Universae (2025–2028) y construyo herramientas web que resuelven problemas reales, como CleanList y Mis Cuentas. Me mudo a Hamburgo en marzo de 2027 y busco un puesto entry-level en recepción, soporte IT de primer nivel, QA manual o administración de oficina. Soy ciudadano español (UE), por lo que no necesito visado ni permiso de trabajo en Alemania.</p>
-<p>Idiomas: español (nativo), inglés (B2, fluido en atención al cliente), alemán (en aprendizaje).</p>
 <h2>Proyectos</h2>
 <ul>
 <li><strong><a href="https://lopezvinaoes-tech.github.io/cleanlist/" style="color:#f5f5f7">CleanList</a></strong> — Herramienta web que elimina filas de una lista a partir de un reporte de errores. Funciona con Excel, CSV y Word. En inglés, español y alemán.</li>

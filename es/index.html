@@ -89,7 +89,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <h2>Sobre mí</h2>
 <p>Soy Front Office Agent en ME Sitges Terramar (Meliá), donde atiendo a huéspedes internacionales en Opera Cloud: check-in y check-out, reservas, facturación, pagos y caja. Automaticé el informe diario de resumen del día siguiente —antes se copiaba a mano del PMS a Excel—, ahorrando al equipo entre 1 y 1,5 horas de trabajo manual al día.</p>
 <p>Estudio la doble titulación DAM/DAW (Desarrollo de Aplicaciones Multiplataforma y Web) en Universae (2025–2028) y construyo herramientas web que resuelven problemas reales, como CleanList y Mis Cuentas. Me mudo a Hamburgo en marzo de 2027 y busco un puesto entry-level en recepción, soporte IT de primer nivel, QA manual o administración de oficina. Soy ciudadano español (UE), por lo que no necesito visado ni permiso de trabajo en Alemania.</p>
-<p>Idiomas: español (nativo), inglés (B2, fluido en atención al cliente), alemán (en aprendizaje).</p>
 <h2>Proyectos</h2>
 <ul>
 <li><strong><a href="https://lopezvinaoes-tech.github.io/cleanlist/" style="color:#f5f5f7">CleanList</a></strong> — Herramienta web que elimina filas de una lista a partir de un reporte de errores. Funciona con Excel, CSV y Word. En inglés, español y alemán.</li>
@@ -367,7 +366,7 @@ a{color:#f5f5f7;text-decoration:none}a:hover{color:#fff}
   <!-- ══════ ABOUT + TIMELINE ══════════════════════════════════════════════════ -->
   <!-- Bio, then experience & education. Rows reveal and light up as they scroll past -->
   <div ref="{{ rTlFade }}" style="position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(to bottom, #000 0px, rgba(0,0,0,0) 150px, rgba(0,0,0,0) calc(100% - 120px), #000 100%)"></div>
-  <section ref="{{ rTl }}" id="about" data-screen-label="About" aria-labelledby="about-title" style="position:absolute;left:0;right:0;top:0;z-index:3;visibility:hidden;transform:translateY(100vh);display:flex;flex-direction:column;gap:clamp(72px,13vh,150px);padding:0 clamp(20px,4vw,56px);box-sizing:border-box">
+  <section ref="{{ rTl }}" id="about" data-screen-label="About" aria-labelledby="about-title" style="position:absolute;left:0;right:0;top:0;z-index:3;visibility:hidden;transform:translateY(100vh);display:flex;flex-direction:column;gap:clamp(48px,8vh,96px);padding:0 clamp(20px,4vw,56px);box-sizing:border-box">
     <!-- Roots: drawn by buildRoots() from the positions of the skill rows; they grow with the scroll in update() -->
     <svg ref="{{ rRoots }}" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none"></svg>
     <!-- Intro: who am I? -->
@@ -386,7 +385,6 @@ a{color:#f5f5f7;text-decoration:none}a:hover{color:#fff}
       <div data-tl-side="right" style="grid-column:3;grid-row:1;justify-self:start;max-width:460px;padding-top:30px;display:flex;flex-direction:column;gap:16px">
         <p style="margin:0;font-size:18px;line-height:1.5;letter-spacing:-0.02em;color:#a1a1a6;text-wrap:pretty"><span style="color:#f5f5f7">{{ t.bioLead }}</span> {{ t.bio }}</p>
         <p style="margin:0;font-size:18px;line-height:1.5;letter-spacing:-0.02em;color:#a1a1a6;text-wrap:pretty">{{ t.bio2 }}</p>
-        <p style="margin:0;font-size:16px;line-height:1.5;letter-spacing:-0.015em;color:#86868b;text-wrap:pretty">{{ t.bio3 }}</p>
       </div>
     </div>
     <div data-tl-row style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:end">
@@ -936,16 +934,38 @@ class Component extends DCLogic {
   snap = () => {
     if (this.touching || this.auto) return;
     const w = this.el.wrap, st = this.el.stage; if (!w || !st || !this.segs) return;
-    const s = -w.getBoundingClientRect().top / st.clientHeight;
+    const s = this.toV(-w.getBoundingClientRect().top / st.clientHeight);
     for (const g of this.segs) {
       if (s <= g.a + 0.005 || s >= g.b - 0.005) continue;
       const p = (s - g.a) / (g.b - g.a);
       const t = (this.dir || 1) > 0 ? (p > 0.04 ? g.dn : g.up) : (p < 0.96 ? g.up : g.dn);
       this.snapping = true;
-      this.smoothTo(t, () => { this.snapping = false; }, Math.min(1100, Math.max(420, Math.abs(t - s) * 650)), true);
+      this.smoothTo(this.toS(t), () => { this.snapping = false; }, Math.min(1100, Math.max(420, Math.abs(this.toS(t) - this.toS(s)) * 900)), true);
       return;
     }
   };
+  // Scroll (real screens, sr) ↔ animation clock (v). The animations keep their original timings in v;
+  // these knots make the page reach the projects, the timeline and the next section with less scrolling.
+  //   sr 0 → 1.5   = v 0 → 2.16   hero → projects (was 2.16 screens)
+  //   sr 1.5 → 1.7 = v 2.16 → 2.4 projects stay on screen
+  //   sr 1.7 → 2.3 = v 2.4 → 3.2  projects → timeline (was 0.8)
+  //   then 1:1 through the timeline, and the dreams screen (v sO → sO + 2.3) takes 1.3 screens
+  SCROLL_KNOTS = [[0, 0], [1.5, 2.16], [1.7, 2.4], [2.3, 3.2]];
+  OUTRO_V = 2.3; OUTRO_S = 1.3;
+  toV(sr) {
+    const K = this.SCROLL_KNOTS, last = K[K.length - 1];
+    for (let i = 1; i < K.length; i++) if (sr <= K[i][0]) { const [a, va] = K[i - 1], [b, vb] = K[i]; return va + (sr - a) * (vb - va) / (b - a); }
+    const v = last[1] + (sr - last[0]);
+    if (this.sO == null || v <= this.sO) return v;
+    return this.sO + (v - this.sO) * this.OUTRO_V / this.OUTRO_S;
+  }
+  toS(v) {
+    const K = this.SCROLL_KNOTS, last = K[K.length - 1];
+    for (let i = 1; i < K.length; i++) if (v <= K[i][1]) { const [a, va] = K[i - 1], [b, vb] = K[i]; return a + (v - va) * (b - a) / (vb - va); }
+    const off = last[0] - last[1];
+    if (this.sO == null || v <= this.sO) return v + off;
+    return this.sO + off + (v - this.sO) * this.OUTRO_S / this.OUTRO_V;
+  }
   kick() { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.tick(); }); }
   tick() {
     const now = performance.now(), dt = Math.min(64, now - (this.tPrev || now - 16.7)); this.tPrev = now;
@@ -1148,7 +1168,7 @@ class Component extends DCLogic {
     const m = this.m || this.measure(); if (!m) return;
     const vw = m.vw, sh = m.sh, narrow = m.narrow; // same breakpoint as the template (window.innerWidth < 820)
     // s = scroll progress in screen-heights
-    const s = Math.max(0, (window.scrollY - m.top) / sh);
+    const s = this.toV(Math.max(0, (window.scrollY - m.top) / sh)); // animation clock (see toV)
     const key = s.toFixed(4) + '|' + this.c + '|' + (this.skip ? 1 : 0);
     if (key === this.lastKey && !this.dirty) return;
     this.lastKey = key; this.dirty = false;
@@ -1306,7 +1326,7 @@ class Component extends DCLogic {
     const lastY = last ? last.y * TS : 0;
     const sEnd = sT + (sh + lastY - sh * 0.55) / sh;
     this.sO = sEnd + 0.35;
-    const wantH = Math.round((this.sO + 2.3 + 1) * sh);
+    const wantH = Math.round((this.toS(this.sO + 2.3) + 1) * sh);
     if (Math.abs(m.wrapH - wantH) > 2) { wrap.style.height = wantH + 'px'; m.wrapH = wantH; }
     this.sAbout = sT + 0.82;
     this.segs = [
@@ -1366,12 +1386,12 @@ class Component extends DCLogic {
   // ════ 7. NAVIGATION ═════════════════════════════════════════════════════════
   // Header links: animated scroll to projects, about or the ideas box
 
-  goProjects = e => { e.preventDefault(); this.skip = null; this.smoothTo(2.16); };
+  goProjects = e => { e.preventDefault(); this.skip = null; this.smoothTo(this.toS(2.16)); };
   goAbout = e => {
     e.preventDefault();
     // From the hero: skip Projects and morph the halo straight into the timeline line
     this.skip = (this.curS ?? 0) < 1 && this.lastG ? { s0: this.curS ?? 0, g: { ...this.lastG } } : null;
-    this.smoothTo(this.sAbout, () => { this.skip = null; this.kick(); });
+    this.smoothTo(this.toS(this.sAbout), () => { this.skip = null; this.kick(); });
   };
   goHire = e => {
     e.preventDefault();
