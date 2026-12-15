@@ -98,7 +98,7 @@ def spanish(html):
     h = sub_once(r'<meta property="og:description" content="[^"]*">',
                  f'<meta property="og:description" content="{attr_escape(ES_HEAD["og_description"])}">', h)
     h = sub_once(r'<meta property="og:image" content="[^"]*">',
-                 f'<meta property="og:image" content="{SITE}/assets/og-es.jpg?v=3">', h)
+                 f'<meta property="og:image" content="{SITE}/assets/og-es.jpg?v=4">', h)
     # JSON-LD
     h = sub_once(r'"jobTitle":"[^"]*"', f'"jobTitle":"{ES_HEAD["job_title"]}"', h)
     h = sub_once(r'("@type":"Person".*?"description":")[^"]*(")', lambda m: m.group(1) + "Estudiante DAM/DAW (2025–2028) · Front Office Agent · Mudanza a Hamburgo, marzo de 2027." + m.group(2), h, flags=re.S)

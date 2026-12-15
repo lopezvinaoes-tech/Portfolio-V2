@@ -32,7 +32,7 @@
 <meta property="og:url" content="https://santiago-lopezv.vercel.app/es/">
 <meta property="og:title" content="Santiago Lopez Viñao — Estudiante DAM/DAW · Construyo herramientas web · Busco primer puesto en soporte IT y QA en Hamburgo">
 <meta property="og:description" content="Estudiante DAM/DAW (2025–2028) · Front Office Agent · Mudanza a Hamburgo, marzo de 2027.">
-<meta property="og:image" content="https://santiago-lopezv.vercel.app/assets/og-es.jpg?v=3">
+<meta property="og:image" content="https://santiago-lopezv.vercel.app/assets/og-es.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -273,7 +273,7 @@ a{color:#f5f5f7;text-decoration:none}a:hover{color:#fff}
     <div ref="{{ rLeft }}" style="position:absolute;left:clamp(20px,4vw,56px);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:14px">
       <span style="font-size: 23px; font-weight: 500; letter-spacing: -0.01em; color: #86868b">{{ t.iAm }}</span>
       <p style="margin:0;position:relative;top:{{ t.heroTop }};font-size:{{ t.heroSize }};line-height:{{ t.heroLh }};font-weight:600;letter-spacing:-0.05em"><span style="color:oklch(var(--acc));text-shadow:0 0 18px oklch(var(--acc) / 0.55), 0 0 48px oklch(var(--acc) / 0.3)">{{ t.heroA }}</span><br><span style="color:#86868b">{{ t.heroB }}</span></p>
-      <span style="margin-top:10px;font-size:17px;font-weight:500;line-height:1.4;letter-spacing:-0.02em;color:#a1a1a6">{{ t.heroSubA }}<br>{{ t.heroSubB }}<br>{{ t.heroSubC }}</span>
+      <span style="margin-top:10px;font-size:clamp(14px,1.2vw,17px);font-weight:500;line-height:1.4;letter-spacing:-0.02em;color:#a1a1a6">{{ t.heroSubA }}<br>{{ t.heroSubB }}</span>
     </div>
     <div ref="{{ rRight }}" style="position:absolute;right:clamp(20px,4vw,56px);top:50%;transform:translateY(-50%);z-index:3;text-align:right;display:flex;flex-direction:column;gap:14px;align-items:flex-end">
       <span style="font-size:13px;font-weight:500;letter-spacing:-0.01em;color:#86868b"><br></span><h1 style="margin: 0; font-size: clamp(33px,4.4vw,88px); line-height: 0.95; font-weight: 600; letter-spacing: -0.05em; font-style: normal">Santiago<br><span style="color: #86868b; font-size: 0.89em">Lopez V.</span></h1>
@@ -642,11 +642,11 @@ class Component extends DCLogic {
       langLabel: 'Language',
       projects: 'Projects', about: 'About', contact: 'Contact', hire: 'Relocating to Hamburg — March 2027', menu: 'Menu',
       downloadCv: 'Download CV', cvEn: 'EN · Download CV in English', cvEs: 'ES · Download CV in Spanish',
-      heroSize: 'clamp(34px,3.9vw,64px)', // 'Front Office' is a long line: sized to stay clear of the photo
+      heroSize: 'clamp(38px,4.4vw,72px)', // sized to stay clear of the photo
       // Lines use the name's line spacing (h1: 0.95 × its font size) so 'Coding' / 'Student.' sit level with 'Santiago' / 'Lopez V.'
       heroLh: 'calc(0.95 * clamp(33px,4.4vw,88px))', heroTop: '-5px',
-      iAm: 'I am', heroA: 'Front Office', heroB: 'Agent.', heroBShort: 'Agent',
-      heroSubA: 'DAM/DAW student (2025–2028)', heroSubB: 'Front Office Agent', heroSubC: 'Relocating to Hamburg, March 2027', heroSubShort: 'DAM/DAW student',
+      iAm: 'I am', heroA: 'DAM/DAW', heroB: 'student.', heroBShort: 'student',
+      heroSubA: '2025–2028 · Front Office Agent', heroSubB: 'Relocating to Hamburg, March 2027', heroSubShort: 'Front Office Agent',
       visorLabel: 'Toggle visor', visorOn: 'Visor on', visorOff: 'Visor off', contactMe: 'Contact me',
       comingA: 'Recent', comingB: 'work.', project: 'Project', soon: 'Soon',
       pj: {
@@ -703,11 +703,11 @@ class Component extends DCLogic {
       langLabel: 'Idioma',
       projects: 'Proyectos', about: 'Sobre mí', contact: 'Contacto', hire: 'Mudanza a Hamburgo — marzo de 2027', menu: 'Menú',
       downloadCv: 'Descargar CV', cvEn: 'EN · Descargar CV en inglés', cvEs: 'ES · Descargar CV en español',
-      heroSize: 'clamp(34px,3.9vw,64px)', // same role as EN, same size
+      heroSize: 'clamp(30px,3.6vw,64px)', // 'Estudiante' is longer than 'DAM/DAW'
       // Smaller text, so the lines use the name's line spacing (h1: 0.95 × its font size) and are nudged to sit level with it
       heroLh: 'calc(0.95 * clamp(33px,4.4vw,88px))', heroTop: '-5px',
-      iAm: 'Soy', heroA: 'Front Office', heroB: 'Agent.', heroBShort: 'Agent',
-      heroSubA: 'Estudiante DAM/DAW (2025–2028)', heroSubB: 'Front Office Agent', heroSubC: 'Mudanza a Hamburgo, marzo de 2027', heroSubShort: 'Estudiante DAM/DAW',
+      iAm: 'Soy', heroA: 'Estudiante', heroB: 'DAM/DAW.', heroBShort: 'DAM/DAW',
+      heroSubA: '2025–2028 · Front Office Agent', heroSubB: 'Mudanza a Hamburgo, marzo de 2027', heroSubShort: 'Front Office Agent',
       visorLabel: 'Activar o desactivar el visor', visorOn: 'Visor activado', visorOff: 'Visor desactivado', contactMe: 'Contáctame',
       comingA: 'Trabajo', comingB: 'reciente.', project: 'Proyecto', soon: 'Pronto',
       pj: {
