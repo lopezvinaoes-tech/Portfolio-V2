@@ -12,8 +12,8 @@ FONTS = ROOT / "_source" / "cv" / "fonts"
 PHOTO = (HERE / "photo.jpg").as_uri()
 
 VARIANTS = {
-    "og.jpg": {"lang": "en", "kicker": "I am", "a": "Coding", "b": "Student.", "loc": "Barcelona, Spain", "hire": "Available to hire"},
-    "og-es.jpg": {"lang": "es", "kicker": "Soy", "a": "Programador", "b": "en formación.", "loc": "Barcelona, España", "hire": "Disponible para trabajar"},
+    "og.jpg": {"lang": "en", "kicker": "I am", "a": "Front Office", "b": "Agent.", "sub": "DAM/DAW student · IT Support &amp; Manual QA", "loc": "Barcelona, Spain", "hire": "Relocating to Hamburg — March 2027"},
+    "og-es.jpg": {"lang": "es", "kicker": "Soy", "a": "Front Office", "b": "Agent.", "sub": "Estudiante DAM/DAW · Soporte IT y QA manual", "loc": "Barcelona, España", "hire": "Mudanza a Hamburgo — marzo de 2027"},
 }
 
 FACES = "".join(
@@ -30,7 +30,8 @@ body{{width:1200px;height:630px;overflow:hidden;background:#000;font-family:Inte
 .fade{{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000 38%,rgba(0,0,0,0) 62%)}}
 .txt{{position:absolute;left:72px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px}}
 .k{{font-size:26px;font-weight:500;color:#86868b;letter-spacing:-.01em}}
-.role{{margin:0;font-weight:600;letter-spacing:-.05em;line-height:.95;font-size:{'84px' if v['lang']=='en' else '64px'}}}
+.role{{margin:0;font-weight:600;letter-spacing:-.05em;line-height:.95;font-size:72px}}
+.sub{{margin-top:4px;font-size:22px;font-weight:500;color:#a1a1a6;letter-spacing:-.02em}}
 .role span{{display:block}}
 .g{{color:oklch(0.8 0.2 152);text-shadow:0 0 18px oklch(0.8 0.2 152 / .55),0 0 48px oklch(0.8 0.2 152 / .3)}}
 .gray{{color:#86868b}}
@@ -43,6 +44,7 @@ body{{width:1200px;height:630px;overflow:hidden;background:#000;font-family:Inte
 <div class="txt">
   <div class="k">{v['kicker']}</div>
   <p class="role"><span class="g">{v['a']}</span><span class="gray">{v['b']}</span></p>
+  <div class="sub">{v['sub']}</div>
   <div class="name">Santiago Lopez Viñao</div>
   <div class="meta"><span>{v['loc']}</span><span class="pill"><span class="dot"></span>{v['hire']}</span></div>
 </div>

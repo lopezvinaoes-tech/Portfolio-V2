@@ -21,33 +21,42 @@ SITE = "https://santiago-lopezv.vercel.app"  # no trailing slash
 ROOT = Path(__file__).resolve().parents[2]
 
 ES_HEAD = {
-    "title": "Santiago Lopez Viñao — Programador en formación",
-    "description": "Portfolio de Santiago Lopez Viñao, programador en formación en Barcelona. Proyectos, trayectoria y buzón de ideas.",
-    "og_title": "Santiago Lopez Viñao — Programador en formación",
-    "og_description": "Programador en formación en Barcelona: estudio Desarrollo de Aplicaciones Multiplataforma y Web (DAM/DAW). Disponible para trabajar.",
-    "job_title": "Programador en formación",
+    "title": "Santiago Lopez Viñao — Front Office Agent · Soporte IT y QA",
+    "description": "Front Office Agent · Estudiante DAM/DAW · Soporte IT y QA manual. Mudanza a Hamburgo en marzo de 2027 (ciudadano UE, sin permiso de trabajo). Proyectos, experiencia y habilidades.",
+    "og_title": "Santiago Lopez Viñao — Front Office Agent · Soporte IT y QA",
+    "og_description": "Front Office Agent · Estudiante DAM/DAW · Soporte IT y QA manual. Mudanza a Hamburgo — marzo de 2027.",
+    "job_title": "Front Office Agent",
 }
 
 ES_NOSCRIPT = """<noscript>
 <main style="max-width:720px;margin:0 auto;padding:48px 20px;font-family:Inter,system-ui,sans-serif;color:#f5f5f7;line-height:1.5">
 <h1>Santiago Lopez Viñao</h1>
-<p>Programador en formación · Barcelona, España · Disponible para trabajar</p>
+<p>Front Office Agent · Estudiante DAM/DAW · Soporte IT y QA manual · Barcelona, España · Mudanza a Hamburgo, marzo de 2027</p>
 <h2>Sobre mí</h2>
-<p>La curiosidad me define. Soy versátil y he aprendido a adaptarme a cada giro que han dado la vida y el trabajo. Busco crecer, y no solo en tecnología. Con experiencia en atención al cliente, creación de contenido y liderazgo de equipos pequeños, me mueve la mejora continua. Sobre todo, quiero dejar huella y saber que lo que hago ayuda a alguien.</p>
+<p>Soy Front Office Agent en ME Sitges Terramar (Meliá), donde atiendo a huéspedes internacionales en Opera Cloud: check-in y check-out, reservas, facturación, pagos y caja. Automaticé el informe diario de resumen del día siguiente —antes se copiaba a mano del PMS a Excel—, ahorrando al equipo entre 1 y 1,5 horas de trabajo manual al día.</p>
+<p>Estudio la doble titulación DAM/DAW (Desarrollo de Aplicaciones Multiplataforma y Web) en Universae (2025–2028) y construyo herramientas web que resuelven problemas reales, como CleanList y Mis Cuentas. Me mudo a Hamburgo en marzo de 2027 y busco un puesto entry-level en recepción, soporte IT de primer nivel, QA manual o administración de oficina. Soy ciudadano español (UE), por lo que no necesito visado ni permiso de trabajo en Alemania.</p>
+<p>Idiomas: español (nativo), inglés (B2, fluido en atención al cliente), alemán (en aprendizaje).</p>
 <h2>Proyectos</h2>
 <ul>
-<li><strong><a href="https://aquaterra-beta.vercel.app" style="color:#f5f5f7">Aquaterra</a></strong> — Proyecto conceptual de prácticas: web inmobiliaria para invertir en Paraguay desde España, con proyectos, comparador, chat con IA y panel de leads (JavaScript, Supabase, Vercel).</li>
-<li><strong><a href="https://finanzas-personales-eight-lac.vercel.app" style="color:#f5f5f7">Mis Cuentas</a></strong> — App de finanzas personales con demo pública: importa extractos del banco, clasifica gastos y planifica el ahorro mensual (React, TypeScript, Supabase).</li>
-<li><strong><a href="https://lopezvinaoes-tech.github.io/cleanlist/" style="color:#f5f5f7">CleanList</a></strong> — Quita de una lista (Excel, CSV, TXT o Word) las filas que aparecen en un informe de errores, con búsqueda exacta y tolerante a erratas. Funciona 100 % en el navegador; en español, inglés y alemán (JavaScript).</li>
+<li><strong><a href="https://lopezvinaoes-tech.github.io/cleanlist/" style="color:#f5f5f7">CleanList</a></strong> — Herramienta web que elimina filas de una lista a partir de un reporte de errores. Funciona con Excel, CSV y Word. En inglés, español y alemán.</li>
+<li><strong><a href="https://finanzas-personales-eight-lac.vercel.app" style="color:#f5f5f7">Mis Cuentas</a></strong> — App web de finanzas personales. Incluye acceso de demostración.</li>
+<li><strong><a href="https://aquaterra-beta.vercel.app" style="color:#f5f5f7">Aquaterra</a></strong> — Landing page para Aquaterra, marca ficticia de inversión inmobiliaria de Paraguay. Modelo de proyecto realizado durante mis prácticas: scroll animado, presentación de propiedades y formulario de contacto.</li>
 </ul>
 <h2>Experiencia y formación</h2>
 <ul>
 <li><strong>Estudiante de DAM/DAW</strong> — Universae, Barcelona (Ahora — 2028). Desarrollo de Aplicaciones Multiplataforma y Web.</li>
-<li><strong>Front Office Agent</strong> — ME Sitges Terramar, Barcelona (2026 — Actualidad)</li>
+<li><strong>Front Office Agent</strong> — ME Sitges Terramar (Meliá), Barcelona (2026 — Actualidad). Check-in y check-out, reservas, facturación y pagos para huéspedes internacionales en Opera Cloud (PMS). Automaticé el informe diario de resumen del día siguiente (del PMS a Excel), ahorrando entre 1 y 1,5 horas de trabajo manual al día.</li>
 <li><strong>Camarero &amp; Guest Experience Trainee</strong> — ME Sitges Terramar, Barcelona (2025 — 2026)</li>
 <li><strong>Encargado</strong> — Happy Park, Mallorca (2024 — 2025)</li>
 <li><strong>Encargado de bar</strong> — Three Monkeys Bar, Buenos Aires (2022 — 2023)</li>
 <li><strong>Administrativo</strong> — ByC Gastronomía, Buenos Aires (2021 — 2022)</li>
+</ul>
+<h2>Habilidades</h2>
+<ul>
+<li><strong>Front office</strong> — Opera Cloud (PMS), reservas, check-in/check-out, facturación, pagos, caja, atención al huésped</li>
+<li><strong>Soporte IT y QA</strong> — soporte técnico, soporte help desk, resolución de incidencias, testing manual, control de calidad (QA)</li>
+<li><strong>Herramientas</strong> — Microsoft Excel, automatización de procesos, HTML, CSS, JavaScript</li>
+<li><strong>Idiomas</strong> — español (nativo), inglés (B2), alemán (en aprendizaje)</li>
 </ul>
 <h2>Contacto</h2>
 <p><a href="mailto:lopezvinaoes@gmail.com" style="color:#f5f5f7">lopezvinaoes@gmail.com</a> · <a href="https://www.linkedin.com/in/santiago-lopez-vi%C3%B1ao/" style="color:#f5f5f7">LinkedIn</a> · <a href="https://github.com/lopezvinaoes-tech" style="color:#f5f5f7">GitHub</a> · CV: <a href="../assets/cv/Santiago-Lopez-CV-ES.pdf" style="color:#f5f5f7">Español</a> / <a href="../assets/cv/Santiago-Lopez-CV-EN.pdf" style="color:#f5f5f7">English</a></p>
@@ -89,9 +98,10 @@ def spanish(html):
     h = sub_once(r'<meta property="og:description" content="[^"]*">',
                  f'<meta property="og:description" content="{attr_escape(ES_HEAD["og_description"])}">', h)
     h = sub_once(r'<meta property="og:image" content="[^"]*">',
-                 f'<meta property="og:image" content="{SITE}/assets/og-es.jpg">', h)
+                 f'<meta property="og:image" content="{SITE}/assets/og-es.jpg?v=2">', h)
     # JSON-LD
     h = sub_once(r'"jobTitle":"[^"]*"', f'"jobTitle":"{ES_HEAD["job_title"]}"', h)
+    h = sub_once(r'("@type":"Person".*?"description":")[^"]*(")', lambda m: m.group(1) + "Front Office Agent · Estudiante DAM/DAW · Soporte IT y QA manual. Mudanza a Hamburgo en marzo de 2027." + m.group(2), h, flags=re.S)
     h = sub_once(r'("@type":"Person".*?"url":")[^"]*(")', rf"\g<1>{SITE}/es/\g<2>", h, flags=re.S)
     h = sub_once(r'("@type":"Person".*?"image":")[^"]*(")', rf"\g<1>{SITE}/assets/og-es.jpg\g<2>", h, flags=re.S)
     # No-JavaScript version
