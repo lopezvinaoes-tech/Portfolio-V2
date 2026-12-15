@@ -54,8 +54,7 @@ CONTENT = {
             ]),
         ],
         "skills": [
-            ("Aprendiendo", "HTML, CSS, JavaScript (leo y modifico código)"),
-            ("Con IA", "React, TypeScript, Supabase: proyectos desarrollados con asistentes de IA"),
+            ("Desarrollo", "Aprendiendo HTML, CSS y JavaScript. Proyectos con React, TypeScript y Supabase desarrollados con asistentes de IA"),
             ("Herramientas", "Git, GitHub, Vercel, Opera Cloud (PMS), TPV, Canva, Adobe Premiere"),
             ("Idiomas", "Español (nativo), inglés (B2), alemán (nivel inicial, en aprendizaje)"),
         ],
@@ -111,8 +110,7 @@ CONTENT = {
             ]),
         ],
         "skills": [
-            ("Learning", "HTML, CSS, JavaScript (reading and modifying code)"),
-            ("AI-assisted", "React, TypeScript, Supabase: projects built with AI coding assistants"),
+            ("Development", "Learning HTML, CSS and JavaScript. Projects in React, TypeScript and Supabase built with AI coding assistants"),
             ("Tools", "Git, GitHub, Vercel, Opera Cloud (PMS), POS, Canva, Adobe Premiere"),
             ("Languages", "Spanish (native), English (B2), German (beginner, learning)"),
         ],
@@ -168,7 +166,7 @@ p{margin:0}
 ul{margin:1mm 0 0;padding-left:4mm}
 li{margin:.4mm 0;color:#3a3a3c}
 li::marker{color:#86868b}
-.skills{display:grid;grid-template-columns:24mm 1fr;row-gap:1.2mm}
+.skills{display:grid;grid-template-columns:27mm 1fr;row-gap:1.2mm}
 .skills b{font-weight:600}
 """
 
