@@ -526,7 +526,7 @@ a{color:#f5f5f7;text-decoration:none}a:hover{color:#fff}
          Lines are drawn by buildRoots() in the SVG above; update() grows them with the scroll -->
     <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
       <div data-tl-row data-roots style="position:relative;padding-top:clamp(200px,30vh,280px)">
-        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(18px,2.4vw,40px);max-width:1180px;margin:0 auto">
+        <div data-roots-grid style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(18px,2.4vw,40px);box-sizing:border-box">
         <div data-root-group style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;opacity:0">
           <span data-root-dot style="display:block;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:#000;border:2px solid rgba(255,255,255,0.35);transition:background .4s, border-color .4s, box-shadow .4s, transform .4s"></span>
           <h3 style="margin:0;font-size:clamp(24px,2.2vw,32px);line-height:1.05;font-weight:600;letter-spacing:-0.04em;transition:color .4s, text-shadow .4s">{{ t.skills.0.title }}</h3>
@@ -653,6 +653,7 @@ class Component extends DCLogic {
   _r = {};
   cardEls = [];
   rows = null;
+  TS_WIDE = 0.8; // timeline zoom on computers (also used to stretch the roots edge to edge)
   c = null; cT = null; live = false; step = 200; cMin = 0; cMax = 0; sAbout = 4.02;
   // One card per real project (texts in I18N.pj)
   PROJ = [
@@ -993,6 +994,18 @@ class Component extends DCLogic {
       this.ro = new ResizeObserver(() => { this.m = null; this.dirty = true; this.kick(); });
       [tl, E.title].forEach(n => n && this.ro.observe(n));
     }
+    // Roots (computers): the grid spans the whole screen, edge to edge. The timeline is scaled by TS around the
+    // beam (centre of the screen), so in its own units the screen is vw / TS wide.
+    if (!narrow && tl) {
+      const grid = tl.querySelector('[data-roots-grid]');
+      if (grid) {
+        const vwNow = document.documentElement.clientWidth, TS = this.TS_WIDE, pad = Math.min(56, Math.max(20, vwNow * 0.04));
+        const w = vwNow / TS, left = vwNow / 2 - w / 2 - pad;
+        grid.style.width = w.toFixed(1) + 'px';
+        grid.style.marginLeft = left.toFixed(1) + 'px';
+        grid.style.padding = '0 ' + (pad / TS).toFixed(1) + 'px';
+      }
+    }
     // Promote everything that moves each frame to its own GPU layer
     const wc = (n, v) => { if (n && n.style.willChange !== v) n.style.willChange = v; };
     const tf = narrow ? 'transform, opacity' : 'transform, opacity, filter';
@@ -1050,7 +1063,8 @@ class Component extends DCLogic {
     });
     if (!groups.length) return;
     const f = v => v.toFixed(1), xs = groups.map(g => g.x);
-    const xL = Math.min(...xs) - 70, xR = Math.max(...xs) + 70;
+    const gridEl = block.row.querySelector('[data-roots-grid]'), gp = pos(gridEl);
+    const xL = gp.x, xR = gp.x + gridEl.offsetWidth; // edge to edge of the screen
     const paths = [];
     const add = (d, w, o, y0, y1, glow) => paths.push({ d, w, o, y0, y1, glow });
     // 1 · The beam bends left and right into the horizontal line
@@ -1278,7 +1292,7 @@ class Component extends DCLogic {
     const tl = E.tl; if (!tl || !this.rows || !this.rows.length) return;
     const sT = 3.2;
     const last = this.rows[this.rows.length - 1];
-    const TS = narrow ? 1 : 0.8; // timeline zoom (alejada 20% en escritorio)
+    const TS = narrow ? 1 : this.TS_WIDE; // timeline zoom (alejada 20% en escritorio)
     const lastY = last ? last.y * TS : 0;
     const sEnd = sT + (sh + lastY - sh * 0.55) / sh;
     this.sO = sEnd + 0.35;
