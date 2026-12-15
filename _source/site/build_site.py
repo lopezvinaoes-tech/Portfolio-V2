@@ -36,7 +36,7 @@ ES_NOSCRIPT = """<noscript>
 <p>La curiosidad me define. Soy versátil y he aprendido a adaptarme a cada giro que han dado la vida y el trabajo. Busco crecer, y no solo en tecnología. Con experiencia en atención al cliente, creación de contenido y liderazgo de equipos pequeños, me mueve la mejora continua. Sobre todo, quiero dejar huella y saber que lo que hago ayuda a alguien.</p>
 <h2>Proyectos</h2>
 <ul>
-<li><strong><a href="https://aquaterra-beta.vercel.app" style="color:#f5f5f7">Aquaterra</a></strong> — Web inmobiliaria para invertir en Paraguay desde España: proyectos, comparador, chat con IA y panel de leads (JavaScript, Supabase, Vercel).</li>
+<li><strong><a href="https://aquaterra-beta.vercel.app" style="color:#f5f5f7">Aquaterra</a></strong> — Proyecto conceptual de prácticas: web inmobiliaria para invertir en Paraguay desde España, con proyectos, comparador, chat con IA y panel de leads (JavaScript, Supabase, Vercel).</li>
 <li><strong><a href="https://finanzas-personales-eight-lac.vercel.app" style="color:#f5f5f7">Mis Cuentas</a></strong> — App de finanzas personales con demo pública: importa extractos del banco, clasifica gastos y planifica el ahorro mensual (React, TypeScript, Supabase).</li>
 <li><strong><a href="https://lopezvinaoes-tech.github.io/cleanlist/" style="color:#f5f5f7">CleanList</a></strong> — Quita de una lista (Excel, CSV, TXT o Word) las filas que aparecen en un informe de errores, con búsqueda exacta y tolerante a erratas. Funciona 100 % en el navegador; en español, inglés y alemán (JavaScript).</li>
 </ul>

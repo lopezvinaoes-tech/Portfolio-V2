@@ -18,123 +18,127 @@ NAME = "Santiago Lopez Viñao"
 EMAIL = "lopezvinaoes@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/santiago-lopez-vi%C3%B1ao/"
 LINKEDIN_LABEL = "linkedin.com/in/santiago-lopez-viñao"
-# GitHub and the portfolio URL are left out on purpose: the CV is downloaded from the portfolio itself.
+GITHUB = "https://github.com/lopezvinaoes-tech"
+GITHUB_LABEL = "github.com/lopezvinaoes-tech"
+PORTFOLIO = "https://santiago-lopezv.vercel.app"
+PORTFOLIO_LABEL = "santiago-lopezv.vercel.app"
+# Portfolio and GitHub are included: the CV is also sent on its own to companies.
 
 CONTENT = {
     "es": {
         "file": "Santiago-Lopez-CV-ES.pdf",
         "title": "Santiago Lopez Viñao — CV",
         "role": "Estudiante de Desarrollo de Aplicaciones Multiplataforma y Web (DAM/DAW)",
-        "location": "Barcelona, España",
-        "h": {"profile": "Perfil", "education": "Formación", "project": "Proyecto",
+        "location": "Barcelona → Hamburgo (marzo 2027)",
+        "h": {"profile": "Perfil", "education": "Formación", "project": "Proyectos",
               "skills": "Habilidades", "experience": "Experiencia", "more": "Información adicional"},
         "profile": (
-            "Estudiante de DAM/DAW en Universae con base en HTML, CSS y JavaScript. "
-            "Vengo de cinco años en hostelería y administración, donde lideré equipos pequeños, "
-            "gestioné caja, stock y reservas, y atendí a clientela internacional de alto perfil. "
-            "Busco prácticas o un primer puesto junior donde aportar organización, comunicación "
-            "y orientación al cliente mientras crezco como desarrollador."
+            "Estudiante de DAM/DAW en Universae. Construyo herramientas que funcionan programando con IA "
+            "(React, TypeScript, Supabase) y aprendo a entender y mantener ese código; mi base es HTML y CSS. "
+            "Cinco años en hostelería y administración: lideré equipos pequeños, gestioné caja, stock y reservas, "
+            "y atendí a clientela internacional de alto perfil. Me traslado a Hamburgo en marzo de 2027 "
+            "(ciudadano UE) y busco prácticas o un primer puesto junior."
         ),
         "education": [("Desarrollo de Aplicaciones Multiplataforma y Web (DAM/DAW)",
                        "Universae · Barcelona", "En curso – 2028")],
-        "project": {
-            "name": "Portfolio personal",
-            "meta": "Web propia, publicada en Vercel · código en GitHub",
-            "bullets": [
-                "Web de una sola página con animaciones ligadas al scroll, menú adaptado a móvil "
-                "y formulario de contacto con protección anti-spam (hCaptcha + Web3Forms).",
-                "Optimización de rendimiento (fuente e iconos alojados en la propia web, caché), "
-                "SEO (datos estructurados, sitemap) y accesibilidad (navegación por teclado, "
-                "respeto a «reducir movimiento»).",
-            ],
-        },
+        "projects": [
+            ("CleanList", "Proyecto propio · JavaScript", "lopezvinaoes-tech.github.io/cleanlist", [
+                "Quita de una lista (Excel, CSV, TXT o Word) las filas que aparecen en un informe de errores, "
+                "con búsqueda tolerante a erratas y revisión. 100 % en el navegador; español, inglés y alemán.",
+            ]),
+            ("Mis Cuentas", "App de finanzas personales · React, TypeScript, Supabase", "Demo pública", [
+                "Importa extractos, clasifica gastos y planifica el ahorro. Conexión con bancos (Enable Banking) en pausa.",
+            ]),
+            ("Aquaterra", "Proyecto de prácticas · JavaScript, Supabase, Vercel", "Concepto", [
+                "Web de inversión inmobiliaria con simulador de rentabilidad, chat con IA y panel de contactos.",
+            ]),
+        ],
         "skills": [
-            ("Desarrollo", "HTML, CSS, JavaScript"),
-            ("Herramientas", "GitHub, Vercel, Opera Cloud (PMS), TPV, Canva, Adobe Premiere"),
-            ("Idiomas", "Español (nativo), inglés (B2)"),
+            ("Base sólida", "HTML, CSS"),
+            ("Aprendiendo", "JavaScript (leo y modifico código)"),
+            ("Con IA", "React, TypeScript, Supabase: proyectos desarrollados con asistentes de IA"),
+            ("Herramientas", "Git, GitHub, Vercel, Opera Cloud (PMS), TPV, Canva, Adobe Premiere"),
+            ("Idiomas", "Español (nativo), inglés (B2), alemán (nivel inicial, en aprendizaje)"),
         ],
         "experience": [
             ("Front Office Agent", "ME Sitges Terramar (Meliá) · Sitges", "04/2026 – Actualidad", [
                 "Check-in, check-out, reservas y comunicaciones previas a la llegada en Opera Cloud.",
                 "Facturación, cobros y resolución de incidencias con clientela internacional de alto perfil.",
-                "Coordinación de peticiones especiales con Guest Experience y los outlets del hotel.",
+                "Creé con IA dos herramientas internas que automatizan informes en Excel y partes de viajeros.",
             ]),
             ("Camarero & Guest Experience Trainee", "ME Sitges Terramar (Meliá) · Sitges", "08/2025 – 03/2026", [
-                "Personalización de estancias y gestión de peticiones especiales para mejorar el NPS.",
-                "Upselling en piscina y restaurante; 100 % de cumplimiento en protocolos de alérgenos.",
+                "Peticiones especiales para mejorar el NPS, upselling y 100 % de cumplimiento en alérgenos.",
             ]),
             ("Encargado", "Happy Park · Mallorca", "06/2024 – 07/2025", [
                 "Control financiero diario: cierres de caja sin descuadres y reportes de rendimiento.",
-                "Cobros por TPV con un margen de error inferior al 1 %.",
                 "Coordinación del equipo y supervisión de zonas de riesgo sin incidentes (+120 visitantes diarios).",
             ]),
             ("Encargado", "Three Monkeys Bar · Buenos Aires", "03/2022 – 05/2023", [
-                "Gestión de un equipo de 4 personas: tareas y turnos.",
-                "Control de stock: −15 % de desperdicio y −30 % en tiempos de reposición.",
+                "Gestión de un equipo de 4 personas y del stock: −15 % de desperdicio y −30 % en tiempos de reposición.",
             ]),
             ("Administrativo", "ByC Gastronomía · Buenos Aires", "01/2021 – 02/2022", [
-                "Registro de ventas diarias en el sistema contable y seguimiento de stock.",
-                "Actualización de listas de precios y apoyo en propuestas comerciales.",
+                "Registro de ventas en el sistema contable, seguimiento de stock y listas de precios.",
             ]),
         ],
-        "more": "Disponibilidad inmediata, también con traslado.",
+        "more": "",
     },
     "en": {
         "file": "Santiago-Lopez-CV-EN.pdf",
         "title": "Santiago Lopez Viñao — CV",
         "role": "Multiplatform & Web App Development student (DAM/DAW)",
-        "location": "Barcelona, Spain",
-        "h": {"profile": "Profile", "education": "Education", "project": "Project",
+        "location": "Barcelona → Hamburg (March 2027)",
+        "h": {"profile": "Profile", "education": "Education", "project": "Projects",
               "skills": "Skills", "experience": "Experience", "more": "Additional information"},
         "profile": (
-            "DAM/DAW student at Universae with a foundation in HTML, CSS and JavaScript. "
-            "I come from five years in hospitality and administration, where I led small teams, "
-            "handled cash, stock and reservations, and looked after high-profile international guests. "
-            "I'm looking for an internship or a first junior role where I can bring organisation, "
-            "communication and a customer focus while I grow as a developer."
+            "DAM/DAW student at Universae. I build working tools with AI-assisted development "
+            "(React, TypeScript, Supabase) and I'm learning to understand and maintain the code I ship; "
+            "my foundation is HTML and CSS. I come from five years in hospitality and administration, where I "
+            "led small teams, handled cash, stock and reservations, and looked after high-profile international "
+            "guests. Moving to Hamburg in March 2027 (EU citizen, no work permit needed); looking for an internship or a first junior role."
         ),
         "education": [("Multiplatform & Web App Development (DAM/DAW)",
                        "Universae · Barcelona", "In progress – 2028")],
-        "project": {
-            "name": "Personal portfolio",
-            "meta": "Own website, deployed on Vercel · code on GitHub",
-            "bullets": [
-                "Single-page site with scroll-driven animations, a mobile menu and a contact form "
-                "with spam protection (hCaptcha + Web3Forms).",
-                "Performance work (self-hosted font and icons, caching), SEO (structured data, "
-                "sitemap) and accessibility (keyboard navigation, reduced-motion support).",
-            ],
-        },
+        "projects": [
+            ("CleanList", "Own project · JavaScript", "lopezvinaoes-tech.github.io/cleanlist", [
+                "Removes from a list (Excel, CSV, TXT or Word) the rows found in an error report, with "
+                "typo-tolerant matching and review. Runs fully in the browser; English, Spanish and German.",
+            ]),
+            ("Mis Cuentas", "Personal finance app · React, TypeScript, Supabase", "Public demo", [
+                "Imports bank statements, categorises spending and plans monthly savings. "
+                "Direct bank connection (Enable Banking) in progress, currently on hold.",
+            ]),
+            ("Aquaterra", "Internship project · JavaScript, Supabase, Vercel", "Concept", [
+                "Real-estate investment website with a yield simulator, AI chat and a leads dashboard.",
+            ]),
+        ],
         "skills": [
-            ("Development", "HTML, CSS, JavaScript"),
-            ("Tools", "GitHub, Vercel, Opera Cloud (PMS), POS, Canva, Adobe Premiere"),
-            ("Languages", "Spanish (native), English (B2)"),
+            ("Solid", "HTML, CSS"),
+            ("Learning", "JavaScript (reading and modifying code)"),
+            ("AI-assisted", "React, TypeScript, Supabase: projects built with AI coding assistants"),
+            ("Tools", "Git, GitHub, Vercel, Opera Cloud (PMS), POS, Canva, Adobe Premiere"),
+            ("Languages", "Spanish (native), English (B2), German (beginner, learning)"),
         ],
         "experience": [
             ("Front Office Agent", "ME Sitges Terramar (Meliá) · Sitges", "04/2026 – Present", [
                 "Check-ins, check-outs, reservations and pre-arrival communications in Opera Cloud.",
                 "Billing, payments and issue resolution for high-profile international guests.",
-                "Coordinating special requests with Guest Experience and the hotel's outlets.",
+                "Built two internal browser tools with AI that automate Excel reporting and guest-registration file cleanup.",
             ]),
             ("Waiter & Guest Experience Trainee", "ME Sitges Terramar (Meliá) · Sitges", "08/2025 – 03/2026", [
-                "Personalised stays and special requests to raise guest satisfaction (NPS).",
-                "Upselling at the pool and restaurant; 100% compliance with allergen protocols.",
+                "Special requests to raise NPS, upselling and 100% compliance with allergen protocols.",
             ]),
             ("Manager", "Happy Park · Mallorca", "06/2024 – 07/2025", [
                 "Daily financial control: cash-ups with no discrepancies and performance reports.",
-                "POS payments with an error rate below 1%.",
                 "Team coordination and supervision of high-risk areas with zero incidents (120+ daily visitors).",
             ]),
             ("Bar Manager", "Three Monkeys Bar · Buenos Aires", "03/2022 – 05/2023", [
-                "Led a team of four: tasks and shift planning.",
-                "Stock control: cut waste by 15% and restocking times by 30%.",
+                "Led a team of four and managed stock: cut waste by 15% and restocking times by 30%.",
             ]),
             ("Administrative Assistant", "ByC Gastronomía · Buenos Aires", "01/2021 – 02/2022", [
-                "Logged daily sales in the accounting system and tracked stock.",
-                "Updated price lists and supported sales proposals.",
+                "Logged sales in the accounting system, tracked stock and updated price lists.",
             ]),
         ],
-        "more": "Available immediately, including relocation.",
+        "more": "",
     },
 }
 
@@ -166,7 +170,7 @@ p{margin:0}
 ul{margin:1mm 0 0;padding-left:4mm}
 li{margin:.4mm 0;color:#3a3a3c}
 li::marker{color:#86868b}
-.skills{display:grid;grid-template-columns:28mm 1fr;row-gap:1.2mm}
+.skills{display:grid;grid-template-columns:24mm 1fr;row-gap:1.2mm}
 .skills b{font-weight:600}
 """
 
@@ -197,7 +201,11 @@ def page(c):
         f'<span class="m">· {esc(org)}</span></span><span class="d">{esc(d)}</span></div></div>'
         for t, org, d in c["education"]
     )
-    pr = c["project"]
+    projects = "".join(
+        f'<div class="item"><div class="row"><span><span class="t">{esc(n)}</span> '
+        f'<span class="m">· {esc(meta)}</span></span><span class="d">{esc(link)}</span></div>{bullets(b)}</div>'
+        for n, meta, link, b in c["projects"]
+    )
     skills = "".join(f"<b>{esc(k)}</b><span>{esc(v)}</span>" for k, v in c["skills"])
     h = c["h"]
     return f"""<!doctype html><html lang="{'es' if c is CONTENT['es'] else 'en'}"><head><meta charset="utf-8">
@@ -206,15 +214,16 @@ def page(c):
   <div><h1>{esc(first)} <span>{esc(rest)}</span></h1><div class="role">{esc(c['role'])}</div></div>
   <div class="contact">{esc(c['location'])}<br>
     <a href="mailto:{EMAIL}">{EMAIL}</a><br>
-    <a href="{LINKEDIN}">{esc(LINKEDIN_LABEL)}</a></div>
+    <a href="{LINKEDIN}">{esc(LINKEDIN_LABEL)}</a><br>
+    <a href="{GITHUB}">{GITHUB_LABEL}</a><br>
+    <a href="{PORTFOLIO}">{PORTFOLIO_LABEL}</a></div>
 </header>
 <section><h2>{h['profile']}</h2><p>{esc(c['profile'])}</p></section>
 <section><h2>{h['education']}</h2>{edu}</section>
-<section><h2>{h['project']}</h2><div class="item"><div class="row"><span><span class="t">{esc(pr['name'])}</span>
-  <span class="m">· {esc(pr['meta'])}</span></span></div>{bullets(pr['bullets'])}</div></section>
+<section><h2>{h['project']}</h2>{projects}</section>
 <section><h2>{h['skills']}</h2><div class="skills">{skills}</div></section>
 <section><h2>{h['experience']}</h2>{exp}</section>
-<section><h2>{h['more']}</h2><p>{esc(c['more'])}</p></section>
+{f"<section><h2>{h['more']}</h2><p>{esc(c['more'])}</p></section>" if c['more'] else ""}
 </div></body></html>"""
 
 
